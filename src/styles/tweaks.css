@@ -1,0 +1,183 @@
+.tweaks {
+  position: fixed;
+  right: 64px; bottom: 56px;
+  z-index: 70;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 220px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tweaks h5 { margin: 0; color: var(--fg); font-size: 10.5px; letter-spacing: .1em; font-weight: 500; }
+.tweaks .swatches { display: flex; gap: 6px; flex-wrap: wrap; }
+.tweaks .swatch {
+  width: 22px; height: 22px;
+  border: 1px solid var(--line);
+  background: var(--c);
+  transition: transform .15s, border-color .15s;
+}
+.tweaks .swatch:hover { transform: scale(1.12); border-color: var(--fg); }
+.tweaks .swatch.active { border-color: var(--fg); outline: 1px solid var(--fg); outline-offset: 1px; }
+.tweaks .hint { color: var(--dim); font-size: 9.5px; }
+
+@media (max-width: 900px) {
+  .tweaks { right: 16px; bottom: 60px; min-width: 180px; }
+}
+
+/* first-visit welcome overlay */
+.welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  animation: welcome-fade .35s ease both;
+}
+@keyframes welcome-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.welcome-card {
+  width: min(520px, 100%);
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-family: var(--body);
+  color: var(--fg);
+  animation: welcome-rise .45s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes welcome-rise {
+  from { transform: translateY(12px); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+
+.welcome-eyebrow {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.welcome-card h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 44px;
+  line-height: 1;
+  letter-spacing: .01em;
+}
+.welcome-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.welcome-card section { display: flex; flex-direction: column; gap: 10px; }
+.welcome-card h6 {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.welcome-card .swatches { display: flex; gap: 8px; flex-wrap: wrap; }
+.welcome-card .swatch {
+  width: 28px; height: 28px;
+  border: 1px solid var(--line);
+  background: var(--c);
+  cursor: pointer;
+  transition: transform .15s, border-color .15s;
+}
+.welcome-card .swatch:hover { transform: scale(1.1); border-color: var(--fg); }
+.welcome-card .swatch.active {
+  border-color: var(--fg);
+  outline: 1px solid var(--fg);
+  outline-offset: 2px;
+}
+
+.welcome-langrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.welcome-langlabel {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.welcome-langs { display: inline-flex; gap: 6px; }
+.welcome-langs button {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: border-color .2s, color .2s, background .2s;
+}
+.welcome-langs button:hover { color: var(--fg); border-color: var(--muted); }
+.welcome-langs button.active {
+  color: var(--bg);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.welcome-cta {
+  margin-top: 6px;
+  align-self: flex-start;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  background: var(--fg);
+  color: var(--bg);
+  border: 1px solid var(--fg);
+  padding: 12px 22px;
+  cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.welcome-cta:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.welcome-cta span { margin-left: 8px; }
+
+.welcome-hint {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.welcome-hint b { color: var(--muted); font-weight: 500; }
+
+@media (max-width: 600px) {
+  .welcome-card { padding: 24px; }
+  .welcome-card h2 { font-size: 34px; }
+}

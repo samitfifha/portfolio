@@ -1,0 +1,13 @@
+:root {
+  --bg: #0E0E0E;
+  --bg-elev: #171717;
+  --line: #232323;
+  --fg: #EDEDED;
+  --muted: #8A8A8A;
+  --dim: #555555;
+  --accent: #CB450C;
+  --accent-ink: #0E0E0E;
+  --display: "Bebas Neue", "Helvetica Neue", Arial, sans-serif;
+  --body: "Inter Tight", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}

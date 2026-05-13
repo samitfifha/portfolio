@@ -1,0 +1,116 @@
+import { useState } from 'react';
+import clsx from 'clsx';
+import { projects } from '../data/projects';
+import { useLang } from '../hooks/useLang';
+import { T } from '../i18n/strings';
+
+export function Work() {
+  const [open, setOpen] = useState<string | null>(projects[0].id);
+  const [activeShot, setActiveShot] = useState<Record<string, number>>({});
+  const { lang } = useLang();
+
+  return (
+    <section id="work" className="section">
+      <div className="section-head">
+        <div className="tag">
+          <span>{T.work.sectionLabel[lang]}</span>
+          <b>{T.work.sectionTitle[lang]}</b>
+        </div>
+        <h2>
+          {T.work.headlinePre[lang]} <span className="i">{T.work.headlineAccent[lang]}</span>
+        </h2>
+      </div>
+
+      <div className="work-list">
+        {projects.map((p, i) => {
+          const isOpen = open === p.id;
+          const shots = [
+            ...(p.logo ? [{ src: p.logo, alt: `${p.title} logo` }] : []),
+            ...(p.screenshots ?? []),
+          ];
+          const idx = activeShot[p.id] ?? 0;
+          const current = shots[idx];
+          return (
+            <div
+              key={p.id}
+              className={clsx('work-item', { open: isOpen })}
+              onClick={() => setOpen(isOpen ? null : p.id)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(isOpen ? null : p.id); } }}
+            >
+              <div className="wn">{String(i + 1).padStart(2, '0')} / {p.year}</div>
+              <div className="wt">{p.title}</div>
+              <div className="wmeta">{p.stack}</div>
+              <div className="wimpact"><em>{T.work.impact[lang]}:</em> {p.impact[lang]}</div>
+              <div className="warrow">+</div>
+
+              <div className="work-detail">
+                <div className="wdleft">
+                  <p>{p.summary[lang]}</p>
+                  <p><span className="em">{p.detail[lang]}</span></p>
+                  <div className="tags">
+                    {p.tags.map((t) => <span key={t} className="tag-chip">{t}</span>)}
+                  </div>
+                </div>
+                <div className="wdright">
+                  <div className={clsx('thumb', { 'has-img': !!current })}>
+                    {current
+                      ? <img src={current.src} alt={current.alt} />
+                      : <span>[ {p.title.toUpperCase()} · {T.work.preview[lang]} ]</span>}
+                    {shots.length > 1 && (
+                      <>
+                        <button
+                          type="button"
+                          className="nav prev"
+                          aria-label="Previous screenshot"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setActiveShot((m) => ({ ...m, [p.id]: (idx - 1 + shots.length) % shots.length }));
+                          }}
+                        >‹</button>
+                        <button
+                          type="button"
+                          className="nav next"
+                          aria-label="Next screenshot"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setActiveShot((m) => ({ ...m, [p.id]: (idx + 1) % shots.length }));
+                          }}
+                        >›</button>
+                        <div className="counter">{idx + 1} / {shots.length}</div>
+                      </>
+                    )}
+                  </div>
+                  {shots.length > 1 && (
+                    <div className="shots">
+                      {shots.map((s, si) => (
+                        <button
+                          key={s.src}
+                          type="button"
+                          className={clsx('shot', { active: si === idx })}
+                          onClick={(e) => { e.stopPropagation(); setActiveShot((m) => ({ ...m, [p.id]: si })); }}
+                          aria-label={s.alt}
+                        >
+                          <img src={s.src} alt={s.alt} />
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  <div className="metrics">
+                    {p.metrics.map((m, mi) => (
+                      <div key={mi} className="metric">
+                        <div className="n">{m.n}<em>{m.em}</em></div>
+                        <div className="l">{m.l[lang]}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
