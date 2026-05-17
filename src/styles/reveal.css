@@ -7,7 +7,7 @@
   will-change: opacity, transform;
   transition-delay: calc(var(--i, 0) * 70ms);
 }
-.reveal.is-visible {
+.reveal[data-revealed] {
   opacity: 1;
   transform: none;
 }

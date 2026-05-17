@@ -9,6 +9,25 @@ export function Work() {
   const [activeShot, setActiveShot] = useState<Record<string, number>>({});
   const { lang } = useLang();
 
+  const toggle = (id: string, el: HTMLElement) => {
+    const isCurrentlyOpen = open === id;
+    const topBefore = el.getBoundingClientRect().top;
+    setOpen(isCurrentlyOpen ? null : id);
+
+    // The detail's max-height animates over 500ms, so layout keeps shifting
+    // for the full duration. Compensate scroll every frame so the clicked
+    // item stays pinned at its initial viewport position.
+    const start = performance.now();
+    const tick = (now: number) => {
+      const delta = el.getBoundingClientRect().top - topBefore;
+      if (Math.abs(delta) > 0.5) {
+        window.scrollBy({ top: delta, behavior: 'instant' as ScrollBehavior });
+      }
+      if (now - start < 600) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+
   return (
     <section id="work" className="section">
       <div className="section-head reveal">
@@ -35,10 +54,10 @@ export function Work() {
               key={p.id}
               className={clsx('work-item reveal reveal-soft', { open: isOpen })}
               style={{ ['--i' as string]: Math.min(i, 3) }}
-              onClick={() => setOpen(isOpen ? null : p.id)}
+              onClick={(e) => toggle(p.id, e.currentTarget)}
               role="button"
               tabIndex={0}
-              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(isOpen ? null : p.id); } }}
+              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(p.id, e.currentTarget); } }}
             >
               <div className="wn">{String(i + 1).padStart(2, '0')} / {p.year}</div>
               <div className="wt">{p.title}</div>
