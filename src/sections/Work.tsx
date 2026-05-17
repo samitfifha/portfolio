@@ -46,7 +46,11 @@ export function Work() {
               <div className="wimpact"><em>{T.work.impact[lang]}:</em> {p.impact[lang]}</div>
               <div className="warrow">+</div>
 
-              <div className="work-detail">
+              <div
+                className="work-detail"
+                onClick={(e) => e.stopPropagation()}
+                onKeyDown={(e) => e.stopPropagation()}
+              >
                 <div className="wdleft">
                   <p>{p.summary[lang]}</p>
                   <p><span className="em">{p.detail[lang]}</span></p>
