@@ -42,7 +42,7 @@ export const projects: Project[] = [
   },
   {
     id: 'aziza-crm',
-    year: '2024—2025',
+    year: '2026',
     title: 'Aziza CRM',
     stack: 'NestJS 11 · React 18 · PostgreSQL · Redis/Bull · Oracle',
     impact: { en: 'In prod · 500+ stores · crm.aziza.tn', fr: 'En prod · 500+ magasins · crm.aziza.tn' },
@@ -96,7 +96,7 @@ export const projects: Project[] = [
   },
   {
     id: 'aziza-smartflow',
-    year: '2024—2025',
+    year: '2025—2026',
     title: 'Aziza Smartflow',
     stack: 'NestJS 10 · FastAPI · PostgreSQL 16 · BullMQ · React',
     impact: { en: 'Modular automation hub · extensible by design', fr: 'Hub d’automatisation modulaire · extensible' },
@@ -124,7 +124,7 @@ export const projects: Project[] = [
   },
   {
     id: 'aziza-digital-workplace',
-    year: '2025 — WIP',
+    year: '2026 — WIP',
     title: 'Aziza Digital Workplace',
     stack: 'NestJS 10 · React 18 · Prisma 7 · PostgreSQL 16 · Redis · MinIO',
     impact: { en: 'In development · ~1 500 employees · 530 stores', fr: 'En développement · ~1 500 collaborateurs · 530 magasins' },
