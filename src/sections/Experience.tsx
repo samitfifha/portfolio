@@ -5,7 +5,7 @@ import { T } from '../i18n/strings';
 export function Experience() {
   const { lang } = useLang();
   return (
-    <section id="experience" className="section">
+    <section id="experience" className="section reveal">
       <div className="section-head">
         <div className="tag">
           <span>{T.experience.sectionLabel[lang]}</span>
@@ -17,8 +17,8 @@ export function Experience() {
       </div>
 
       <div className="xp-list">
-        {experience.map((x) => (
-          <div key={x.company} className="xp-item">
+        {experience.map((x, i) => (
+          <div key={x.company} className="xp-item reveal reveal-soft" style={{ ['--i' as string]: Math.min(i, 3) }}>
             <div className="xp-date">
               <b>{x.range[lang]}</b>
               {x.location[lang]}

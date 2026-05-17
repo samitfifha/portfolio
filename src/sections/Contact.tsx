@@ -4,7 +4,7 @@ import { T } from '../i18n/strings';
 export function Contact() {
   const { lang } = useLang();
   return (
-    <section id="contact" className="contact">
+    <section id="contact" className="contact reveal">
       <div className="tag">
         <span>{T.contact.sectionLabel[lang]}</span>
         <b>{T.contact.sectionTitle[lang]}</b>

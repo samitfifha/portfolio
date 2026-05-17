@@ -7,6 +7,7 @@ import { TweaksPanel } from './components/TweaksPanel';
 import { FooterMarquee } from './components/FooterMarquee';
 import { WelcomeOverlay } from './components/WelcomeOverlay';
 import { useOnboarded } from './hooks/useOnboarded';
+import { useScrollReveal } from './hooks/useScrollReveal';
 import { LangProvider, useLang } from './hooks/useLang';
 import { T } from './i18n/strings';
 
@@ -21,6 +22,7 @@ import { Contact } from './sections/Contact';
 function Shell() {
   const [onboarded, finishOnboarding] = useOnboarded();
   const { lang } = useLang();
+  useScrollReveal();
   return (
     <>
       {!onboarded && <WelcomeOverlay onDone={finishOnboarding} />}

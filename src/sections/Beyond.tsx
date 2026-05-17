@@ -43,7 +43,7 @@ export function Beyond() {
   const ytEmbed = `https://www.youtube-nocookie.com/embed/${THRUST_VIDEO_ID}?start=${THRUST_VIDEO_START}&rel=0`;
 
   return (
-    <section id="beyond" className="section beyond">
+    <section id="beyond" className="section beyond reveal">
       <div className="section-head">
         <div className="tag">
           <span>{T.beyond.sectionLabel[lang]}</span>

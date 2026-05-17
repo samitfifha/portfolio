@@ -5,7 +5,7 @@ import { T } from '../i18n/strings';
 export function Skills() {
   const { lang } = useLang();
   return (
-    <section id="skills" className="section">
+    <section id="skills" className="section reveal">
       <div className="section-head">
         <div className="tag">
           <span>{T.skills.sectionLabel[lang]}</span>
@@ -17,8 +17,8 @@ export function Skills() {
       </div>
 
       <div className="skills-grid">
-        {skills.map((c) => (
-          <div key={c.cat.en} className="skill-card">
+        {skills.map((c, i) => (
+          <div key={c.cat.en} className="skill-card reveal reveal-soft" style={{ ['--i' as string]: i }}>
             <div className="cat"><span>{c.cat[lang]}</span><span>{c.count} {T.skills.items[lang]}</span></div>
             <h4>{c.title[lang]}</h4>
             <ul>

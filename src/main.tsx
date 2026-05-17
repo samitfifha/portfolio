@@ -6,6 +6,7 @@ import './styles/base.css';
 import './styles/chrome.css';
 import './styles/hero.css';
 import './styles/sections.css';
+import './styles/reveal.css';
 import './styles/tweaks.css';
 
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(

@@ -10,7 +10,7 @@ export function Work() {
   const { lang } = useLang();
 
   return (
-    <section id="work" className="section">
+    <section id="work" className="section reveal">
       <div className="section-head">
         <div className="tag">
           <span>{T.work.sectionLabel[lang]}</span>
@@ -33,7 +33,8 @@ export function Work() {
           return (
             <div
               key={p.id}
-              className={clsx('work-item', { open: isOpen })}
+              className={clsx('work-item reveal reveal-soft', { open: isOpen })}
+              style={{ ['--i' as string]: Math.min(i, 3) }}
               onClick={() => setOpen(isOpen ? null : p.id)}
               role="button"
               tabIndex={0}

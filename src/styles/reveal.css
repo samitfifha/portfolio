@@ -1,0 +1,27 @@
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity .9s ease,
+    transform .9s cubic-bezier(.2, .8, .2, 1);
+  will-change: opacity, transform;
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-soft {
+  transform: translateY(14px);
+  transition-duration: .7s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-soft {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
