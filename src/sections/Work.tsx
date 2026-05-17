@@ -10,8 +10,8 @@ export function Work() {
   const { lang } = useLang();
 
   return (
-    <section id="work" className="section reveal">
-      <div className="section-head">
+    <section id="work" className="section">
+      <div className="section-head reveal">
         <div className="tag">
           <span>{T.work.sectionLabel[lang]}</span>
           <b>{T.work.sectionTitle[lang]}</b>

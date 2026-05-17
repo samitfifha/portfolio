@@ -22,7 +22,14 @@ export function useScrollReveal() {
       { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
     );
 
-    targets.forEach((el) => io.observe(el));
+    targets.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.bottom <= 0) {
+        el.classList.add('is-visible');
+        return;
+      }
+      io.observe(el);
+    });
     return () => io.disconnect();
   }, []);
 }

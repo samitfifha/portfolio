@@ -5,8 +5,8 @@ import { T } from '../i18n/strings';
 export function Experience() {
   const { lang } = useLang();
   return (
-    <section id="experience" className="section reveal">
-      <div className="section-head">
+    <section id="experience" className="section">
+      <div className="section-head reveal">
         <div className="tag">
           <span>{T.experience.sectionLabel[lang]}</span>
           <b>{T.experience.sectionTitle[lang]}</b>
