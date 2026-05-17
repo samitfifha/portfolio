@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react';
 import { Cursor } from './components/Cursor';
 import { Rails } from './components/Rails';
 import { TopBar } from './components/TopBar';
@@ -52,6 +53,7 @@ export default function App() {
   return (
     <LangProvider>
       <Shell />
+      <Analytics />
     </LangProvider>
   );
 }
