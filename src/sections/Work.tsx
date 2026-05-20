@@ -11,12 +11,13 @@ export function Work() {
 
   const toggle = (id: string, el: HTMLElement) => {
     const isCurrentlyOpen = open === id;
-    const topBefore = el.getBoundingClientRect().top;
     setOpen(isCurrentlyOpen ? null : id);
 
-    // The detail's max-height animates over 500ms, so layout keeps shifting
-    // for the full duration. Compensate scroll every frame so the clicked
-    // item stays pinned at its initial viewport position.
+    // On touch devices, script-driven scrollBy fights the user's finger and
+    // feels like the page is jerking on its own — let layout flow naturally.
+    if (matchMedia('(pointer: coarse)').matches) return;
+
+    const topBefore = el.getBoundingClientRect().top;
     const start = performance.now();
     const tick = (now: number) => {
       const delta = el.getBoundingClientRect().top - topBefore;

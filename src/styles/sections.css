@@ -411,6 +411,8 @@
   .work-item .wmeta, .work-item .wimpact { display: none; }
   .work-detail { grid-template-columns: 1fr; }
   .work-detail .wdleft, .work-detail .wdright { grid-column: 1; }
+  .work-item.open .work-detail { max-height: none; }
+  .work-detail .wdright .thumb { aspect-ratio: 4 / 3; max-height: 55vh; }
   .contact .c-links { grid-template-columns: repeat(2, 1fr); }
   .beyond-grid { gap: 56px; }
   .alias-row { grid-template-columns: 1fr; }
