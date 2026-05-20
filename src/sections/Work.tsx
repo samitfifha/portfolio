@@ -11,12 +11,25 @@ export function Work() {
 
   const toggle = (id: string, el: HTMLElement) => {
     const isCurrentlyOpen = open === id;
+    const isTouch = matchMedia('(pointer: coarse)').matches;
+
+    if (isTouch) {
+      // On touch, the per-frame scrollBy pin felt like the page was moving on
+      // its own. Skip the pin and instead, when opening, anchor the tapped
+      // item near the top of the viewport once the transition has settled.
+      // Without this, the previous detail's collapse above the tap point
+      // dumps the viewport past the new item's title.
+      setOpen(isCurrentlyOpen ? null : id);
+      if (!isCurrentlyOpen) {
+        window.setTimeout(() => {
+          const top = el.getBoundingClientRect().top + window.scrollY - 56;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }, 520);
+      }
+      return;
+    }
+
     setOpen(isCurrentlyOpen ? null : id);
-
-    // On touch devices, script-driven scrollBy fights the user's finger and
-    // feels like the page is jerking on its own — let layout flow naturally.
-    if (matchMedia('(pointer: coarse)').matches) return;
-
     const topBefore = el.getBoundingClientRect().top;
     const start = performance.now();
     const tick = (now: number) => {
