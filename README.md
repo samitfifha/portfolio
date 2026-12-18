@@ -1,87 +1,52 @@
-# devfolio
+# Portfolio — Sami Tfifha
 
-A Vite + React + TypeScript portfolio ported from the HTML prototype in `../Portfolio.html`.
+Source of my personal portfolio, live at **[samitfifha.vercel.app](https://samitfifha.vercel.app/)**.
 
-## Run locally
+A single-page site built with React 18, TypeScript and Vite, with no UI framework and a
+single runtime dependency (`clsx`). It is bilingual (French / English) and themable.
+
+## Features
+
+- French / English content from one typed dictionary (`src/i18n/strings.ts`)
+- Accent color picker, persisted in `localStorage` and applied through CSS variables
+- Scroll-reveal animations, custom cursor and a live Tunis clock
+- Project accordion with screenshots of production apps (confidential data blurred)
+- Mobile layout and reduced chrome on touch devices
+
+## Getting started
+
+Requirements: Node.js 20 or newer.
 
 ```bash
-cd vite-app
 npm install
-npm run dev
+npm run dev       # http://localhost:5173
+npm run build     # type check (tsc -b, strict) then production build in dist/
+npm run preview   # serve the production build
 ```
 
-Open http://localhost:5173
-
-## Build
-
-```bash
-npm run build       # typecheck + bundle to dist/
-npm run preview     # serve the prod build locally
-```
-
-## What's inside
+## Project structure
 
 ```
-vite-app/
-├─ index.html              Google Fonts + root div
-├─ vite.config.ts
-├─ tsconfig.json
-└─ src/
-   ├─ main.tsx             entry + global CSS imports
-   ├─ App.tsx              composes the page
-   ├─ styles/
-   │  ├─ tokens.css        CSS variables (colors, fonts)
-   │  ├─ base.css          reset, cursor styles, <main> layout
-   │  ├─ chrome.css        topbar, rails, status bar, V-switch
-   │  ├─ hero.css          V1 / V2 / V3 / V4 hero variants
-   │  ├─ sections.css      about, work, experience, skills, contact
-   │  └─ tweaks.css        floating accent-picker panel
-   ├─ components/
-   │  ├─ Cursor.tsx        custom cursor (ring + dot, pointer-aware)
-   │  ├─ TopBar.tsx        left mark · center nav · right clock
-   │  ├─ Rails.tsx         vertical guide rails
-   │  ├─ StatusBar.tsx     bottom status line
-   │  ├─ VSwitch.tsx       V1 / V2 / V3 / V4 tab buttons
-   │  ├─ TweaksPanel.tsx   floating accent-color picker
-   │  └─ FooterMarquee.tsx scrolling footer strip
-   ├─ sections/
-   │  ├─ hero/
-   │  │  ├─ HeroV1.tsx     stacked display type
-   │  │  ├─ HeroV2.tsx     split · name + index of work
-   │  │  ├─ HeroV3.tsx     full-bleed poster
-   │  │  └─ HeroV4.tsx     editorial spread
-   │  ├─ About.tsx
-   │  ├─ Work.tsx          accordion list
-   │  ├─ Experience.tsx
-   │  ├─ Skills.tsx
-   │  └─ Contact.tsx
-   ├─ data/
-   │  ├─ projects.ts       6 typed projects
-   │  ├─ experience.ts     3 roles
-   │  └─ skills.ts         4 categories
-   └─ hooks/
-      ├─ useHeroVariant.ts V1–V4 + keyboard 1/2/3/4 + localStorage
-      ├─ useTunisClock.ts  live Tunis time for the topbar
-      └─ useAccent.ts      accent color persisted to localStorage
+src/
+├─ main.tsx            entry point and global CSS, imported in layer order
+├─ App.tsx             composes the page
+├─ components/         persistent UI: top bar, status bar, cursor, rails, tweaks panel
+├─ sections/           page content: hero, work, about, experience, skills, contact
+├─ data/               typed content: projects, experience, skills
+├─ i18n/strings.ts     all French and English strings
+├─ hooks/              language, accent color, onboarding, scroll reveal, clock
+└─ styles/             tokens → base → chrome → hero → sections → tweaks
 ```
 
-## Replace the placeholders
+Content lives in `src/data` and `src/i18n`; layout and visuals live in the section
+components and their CSS layer.
 
-- **Name, bio, social links** — edit `src/sections/hero/*.tsx` and `src/sections/Contact.tsx`
-- **Projects** — `src/data/projects.ts`
-- **Experience** — `src/data/experience.ts`
-- **Skills** — `src/data/skills.ts`
-- **Accent palette** — `src/hooks/useAccent.ts` (`ACCENT_SWATCHES`)
-- **Portrait image** — `src/sections/hero/HeroV4.tsx` (`.portrait` div)
-- **Project thumbnails** — `src/sections/Work.tsx` (`.thumb` div)
+## Deployment
 
-## Deploy
+Deployed on Vercel, which detects Vite automatically. Every push to `main` triggers a
+production deployment.
 
-- **Vercel** — import the repo, framework auto-detected as Vite. Root directory: `vite-app`.
-- **Netlify** — build command `npm run build`, publish directory `dist`.
-- **GitHub Pages** — add `base: '/<repo>/'` in `vite.config.ts` then `npm run build` and deploy `dist/`.
+## License
 
-## Keyboard
-
-- `1` `2` `3` `4` — switch hero variant (persisted)
-- Use the bottom-right Tweaks panel to change the accent color (persisted)
+The code is available for reference. Texts, screenshots and personal information are not
+licensed for reuse.
