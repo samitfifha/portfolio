@@ -13,13 +13,13 @@
 // shot-strip buttons are 64x40 (160 covers those at 2x). Previously both used
 // the full PNG — a 3486px-wide, 828KB image painted into a 64x40 button.
 //
-// The `>` in the resize geometry means "only shrink": images already narrower
-// than the cap are copied at their own size rather than upscaled.
+// Images already narrower than a cap are encoded at their own size, never upscaled.
+// Outputs newer than their source are skipped; delete them to force a re-encode.
 //
-// Requires ImageMagick (brew install imagemagick). Run after adding or
-// replacing a screenshot, then point src/data/projects.ts at the .webp path.
+// Requires cwebp (brew install webp). Run after adding or replacing a
+// screenshot, then point src/data/projects.ts at the .webp path.
 
-import { readdir, mkdir, stat } from 'node:fs/promises';
+import { readdir, mkdir, stat, open } from 'node:fs/promises';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
@@ -37,16 +37,30 @@ const VARIANTS = [
 
 const kb = (n) => `${Math.round(n / 1024)} KB`;
 
+// PNG stores its width as a big-endian uint32 at byte 16 of the IHDR chunk.
+async function pngWidth(file) {
+  const fh = await open(file);
+  try {
+    const buf = Buffer.alloc(4);
+    await fh.read(buf, 0, 4, 16);
+    return buf.readUInt32BE(0);
+  } finally {
+    await fh.close();
+  }
+}
+
+const mtime = (f) => stat(f).then((s) => s.mtimeMs, () => 0);
+
 async function main() {
   try {
-    await run('magick', ['-version']);
+    await run('cwebp', ['-version']);
   } catch {
-    console.error('ImageMagick not found. Install it with: brew install imagemagick');
+    console.error('cwebp not found. Install it with: brew install webp');
     process.exit(1);
   }
 
   await mkdir(outDir, { recursive: true });
-  const files = (await readdir(srcDir)).filter((f) => /\.(png|jpe?g)$/i.test(f)).sort();
+  const files = (await readdir(srcDir)).filter((f) => /\.png$/i.test(f)).sort();
   if (!files.length) {
     console.error(`No source images in ${srcDir}`);
     process.exit(1);
@@ -58,12 +72,16 @@ async function main() {
   for (const file of files) {
     const name = basename(file, extname(file));
     const src = resolve(srcDir, file);
-    const sizes = [];
+    const outs = VARIANTS.map((v) => resolve(outDir, `${name}${v.suffix}.webp`));
+    const srcTime = await mtime(src);
+    if ((await Promise.all(outs.map(mtime))).every((t) => t > srcTime)) continue;
 
-    for (const { suffix, width, quality } of VARIANTS) {
-      const out = resolve(outDir, `${name}${suffix}.webp`);
-      await run('magick', [src, '-resize', `${width}x>`, '-quality', String(quality), '-define', 'webp:method=6', '-strip', out]);
-      sizes.push((await stat(out)).size);
+    const srcWidth = await pngWidth(src);
+    const sizes = [];
+    for (const [i, { width, quality }] of VARIANTS.entries()) {
+      const resize = srcWidth > width ? ['-resize', String(width), '0'] : [];
+      await run('cwebp', ['-quiet', '-q', String(quality), '-m', '6', '-metadata', 'none', ...resize, src, '-o', outs[i]]);
+      sizes.push((await stat(outs[i])).size);
     }
 
     const srcSize = (await stat(src)).size;
@@ -74,7 +92,8 @@ async function main() {
     );
   }
 
-  console.log(`\n${files.length} images: ${kb(srcTotal)} -> ${kb(outTotal)} (${Math.round((1 - outTotal / srcTotal) * 100)}% smaller)`);
+  if (!srcTotal) return console.log('All screenshots up to date.');
+  console.log(`\nre-encoded: ${kb(srcTotal)} -> ${kb(outTotal)} (${Math.round((1 - outTotal / srcTotal) * 100)}% smaller)`);
 }
 
 main().catch((err) => {

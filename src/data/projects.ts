@@ -143,6 +143,13 @@ export const projects: Project[] = [
       { n: '15', em: '+', l: { en: 'HR request types', fr: 'Types de demandes RH' } },
     ],
     logo: '/screenshots/aziza_digital_workplace.webp',
+    screenshots: [
+      { src: '/screenshots/workplace_inbox.webp', alt: 'Aziza Workplace HR inbox sorted by SLA deadline' },
+      { src: '/screenshots/workplace_workflow.webp', alt: 'Aziza Workplace approval workflow builder with bilingual steps' },
+      { src: '/screenshots/workplace_training.webp', alt: 'Aziza Workplace training session with attendance sheet' },
+      { src: '/screenshots/workplace_reports.webp', alt: 'Aziza Workplace HR analytics dashboard' },
+      { src: '/screenshots/workplace_tenant.webp', alt: 'Aziza Workplace super-admin module toggles per entity' },
+    ],
   },
   {
     id: 'aziza-store-locator',
