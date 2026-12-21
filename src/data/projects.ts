@@ -199,6 +199,12 @@ export const projects: Project[] = [
       { n: '740', em: '+', l: { en: 'Automated tests', fr: 'Tests automatisés' } },
       { n: '3', em: '', l: { en: 'Apps in one monorepo', fr: 'Apps dans un monorepo' } },
     ],
+    screenshots: [
+      { src: '/screenshots/cartepro_field.webp', alt: 'Arabic field app for sales reps: home, enrollment form and SMS code step' },
+      { src: '/screenshots/cartepro_clients.webp', alt: 'Back-office client portfolio with card numbers, reps and status' },
+      { src: '/screenshots/cartepro_client_detail.webp', alt: 'Client detail panel with shop identity, manager contact and consent' },
+      { src: '/screenshots/cartepro_team.webp', alt: 'Team view to block reps and reassign their portfolios' },
+    ],
   },
   {
     id: 'nourrico',
