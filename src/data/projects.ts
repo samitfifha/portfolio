@@ -171,6 +171,13 @@ export const projects: Project[] = [
       { n: '1.4K', em: '+', l: { en: 'Automated tests', fr: 'Tests automatisés' } },
       { n: '2.5', em: 's', l: { en: 'LCP budget on 4G', fr: 'Budget LCP en 4G' } },
     ],
+    screenshots: [
+      { src: '/screenshots/locator_nearest.webp', alt: 'Nearest Aziza stores sorted by distance beside a clustered map of Tunisia' },
+      { src: '/screenshots/locator_search.webp', alt: 'Store locator search suggesting governorates, cities and stores' },
+      { src: '/screenshots/locator_store.webp', alt: 'Store page with live opening status, weekly hours and directions' },
+      { src: '/screenshots/locator_ar.webp', alt: 'Arabic right-to-left version of the store locator' },
+      { src: '/screenshots/locator_cms_hours.webp', alt: 'Payload CMS editing a store’s weekly opening hours' },
+    ],
   },
   {
     id: 'aziza-carte-pro',
