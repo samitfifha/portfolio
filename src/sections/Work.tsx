@@ -4,6 +4,10 @@ import { projects } from '../data/projects';
 import { useLang } from '../hooks/useLang';
 import { T } from '../i18n/strings';
 
+// The 64x40 strip buttons get the 160px variant that scripts/optimize-images.mjs
+// emits beside each screenshot, instead of repainting the full 1600px display copy.
+const thumbOf = (src: string) => src.replace(/\.webp$/, '-thumb.webp');
+
 export function Work() {
   const [open, setOpen] = useState<string | null>(projects[0].id);
   const [activeShot, setActiveShot] = useState<Record<string, number>>({});
@@ -31,6 +35,7 @@ export function Work() {
 
     setOpen(isCurrentlyOpen ? null : id);
     const topBefore = el.getBoundingClientRect().top;
+    // eslint-disable-next-line react-hooks/purity -- toggle is a click handler, never called during render
     const start = performance.now();
     const tick = (now: number) => {
       const delta = el.getBoundingClientRect().top - topBefore;
@@ -94,7 +99,7 @@ export function Work() {
                 <div className="wdright">
                   <div className={clsx('thumb', { 'has-img': !!current })}>
                     {current
-                      ? <img src={current.src} alt={current.alt} />
+                      ? <img src={current.src} alt={current.alt} loading="lazy" decoding="async" />
                       : <span>[ {p.title.toUpperCase()} · {T.work.preview[lang]} ]</span>}
                     {shots.length > 1 && (
                       <>
@@ -130,7 +135,7 @@ export function Work() {
                           onClick={(e) => { e.stopPropagation(); setActiveShot((m) => ({ ...m, [p.id]: si })); }}
                           aria-label={s.alt}
                         >
-                          <img src={s.src} alt={s.alt} />
+                          <img src={thumbOf(s.src)} alt={s.alt} loading="lazy" decoding="async" />
                         </button>
                       ))}
                     </div>

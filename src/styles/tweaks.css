@@ -93,7 +93,7 @@
   font-size: 10.5px;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .welcome-card h2 {
   margin: 0;
@@ -164,7 +164,7 @@
 }
 .welcome-langs button:hover { color: var(--fg); border-color: var(--muted); }
 .welcome-langs button.active {
-  color: var(--bg);
+  color: var(--on-accent);
   background: var(--accent);
   border-color: var(--accent);
 }
@@ -186,7 +186,7 @@
 .welcome-cta:hover {
   background: var(--accent);
   border-color: var(--accent);
-  color: var(--accent-ink);
+  color: var(--on-accent);
 }
 .welcome-cta span { margin-left: 8px; }
 

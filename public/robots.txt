@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://samitfifha.vercel.app/sitemap.xml

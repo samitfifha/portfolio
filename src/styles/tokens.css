@@ -4,9 +4,16 @@
   --line: #232323;
   --fg: #EDEDED;
   --muted: #8A8A8A;
-  --dim: #555555;
+  /* Text-only token: every use is small mono type, so it must clear 4.5:1 on --bg-elev. */
+  --dim: #828282;
   --accent: #CB450C;
   --accent-ink: #0E0E0E;
+  /* Accessible companions to --accent, recomputed by useAccent on every change.
+     --accent-text: accent lifted to 4.5:1 on --bg-elev, for small text.
+     --on-accent:   ink that clears 4.5:1 on an --accent fill.
+     Defaults here match DEFAULT in useAccent so the first paint is already correct. */
+  --accent-text: #E34D0D;
+  --on-accent: #FFFFFF;
   --display: "Bebas Neue", "Helvetica Neue", Arial, sans-serif;
   --body: "Inter Tight", Arial, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;

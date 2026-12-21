@@ -1,13 +1,19 @@
 import { useEffect, useState } from 'react';
+import { accentTokens } from '../lib/contrast';
 
 const KEY = 'portfolio-accent';
 const DEFAULT = '#CB450C';
 
 export function useAccent() {
-  const [accent, setAccent] = useState<string>(() => localStorage.getItem(KEY) || DEFAULT);
+  const [accent, setAccent] = useState<string>(() =>
+    typeof window === 'undefined' ? DEFAULT : localStorage.getItem(KEY) || DEFAULT,
+  );
 
   useEffect(() => {
+    const { text, on } = accentTokens(accent);
     document.documentElement.style.setProperty('--accent', accent);
+    document.documentElement.style.setProperty('--accent-text', text);
+    document.documentElement.style.setProperty('--on-accent', on);
     localStorage.setItem(KEY, accent);
   }, [accent]);
 

@@ -20,7 +20,7 @@ export function Skills() {
         {skills.map((c, i) => (
           <div key={c.cat.en} className="skill-card reveal reveal-soft" style={{ ['--i' as string]: i }}>
             <div className="cat"><span>{c.cat[lang]}</span><span>{c.count} {T.skills.items[lang]}</span></div>
-            <h4>{c.title[lang]}</h4>
+            <h3>{c.title[lang]}</h3>
             <ul>
               {c.items.map((it) => (
                 <li key={it.name}>

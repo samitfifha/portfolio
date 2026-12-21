@@ -7,6 +7,8 @@ type Ctx = { lang: Lang; setLang: (l: Lang) => void };
 const LangContext = createContext<Ctx | null>(null);
 
 function detectInitial(): Lang {
+  // Server render has no storage or navigator; 'en' matches the lang attribute in index.html.
+  if (typeof window === 'undefined') return 'en';
   const stored = localStorage.getItem(KEY);
   if (stored === 'en' || stored === 'fr') return stored;
   if (typeof navigator !== 'undefined' && navigator.language?.toLowerCase().startsWith('fr')) return 'fr';
@@ -24,6 +26,7 @@ export function LangProvider({ children }: { children: ReactNode }) {
   return <LangContext.Provider value={{ lang, setLang }}>{children}</LangContext.Provider>;
 }
 
+// eslint-disable-next-line react-refresh/only-export-components -- provider + its consumer hook belong together; splitting them buys nothing but an extra file
 export function useLang() {
   const ctx = useContext(LangContext);
   if (!ctx) throw new Error('useLang must be used within LangProvider');
