@@ -95,6 +95,11 @@ export function Work() {
                   <div className="tags">
                     {p.tags.map((t) => <span key={t} className="tag-chip">{t}</span>)}
                   </div>
+                  {p.link && (
+                    <a className="wlink" href={p.link} target="_blank" rel="noopener noreferrer">
+                      {T.work.source[lang]} <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
                 </div>
                 <div className="wdright">
                   <div className={clsx('thumb', { 'has-img': !!current })}>

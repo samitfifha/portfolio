@@ -11,6 +11,7 @@ export type Project = {
   tags: string[];
   metrics: { n: string; em: string; l: L }[];
   logo?: string;
+  link?: string;
   screenshots?: { src: string; alt: string }[];
 };
 
@@ -208,6 +209,34 @@ export const projects: Project[] = [
       { src: '/screenshots/cartepro_clients.webp', alt: 'Back-office client portfolio with card numbers, reps and status' },
       { src: '/screenshots/cartepro_client_detail.webp', alt: 'Client detail panel with shop identity, manager contact and consent' },
       { src: '/screenshots/cartepro_team.webp', alt: 'Team view to block reps and reassign their portfolios' },
+    ],
+  },
+  {
+    id: 'ambre',
+    year: '2026',
+    title: 'Ambre',
+    stack: 'Swift · SwiftUI · WidgetKit',
+    impact: { en: 'Open source · macOS menu bar · 214 tests', fr: 'Open source · barre de menus macOS · 214 tests' },
+    summary: {
+      en: 'A macOS menu bar app that shows the live state of every Claude Code session: which ones wait for an answer, which hit an error, which are working, which are done. One click opens the exact terminal tab of a session, or resumes a closed one. Also hooks into Codex and Gemini CLI. Built for my own daily work, released as open source under MIT.',
+      fr: 'App de barre de menus macOS qui montre l’état de chaque session Claude Code en direct : celles qui attendent une réponse, celles en erreur, celles qui travaillent, celles qui ont fini. Un clic ouvre l’onglet exact du terminal de la session, ou relance une session fermée. Se branche aussi sur Codex et Gemini CLI. Construite pour mon travail quotidien, publiée en open source sous licence MIT.',
+    },
+    detail: {
+      en: 'A small Swift hook, registered in Claude Code’s settings with a dated backup (left untouched if the JSON is invalid), writes each session’s state; the SwiftUI app reads it and shows it in the menu bar, with a distinct shape per state so it stays readable without color. "Open" drives Terminal and iTerm2 by AppleScript down to the exact tab, and brings the right window forward in VS Code, Cursor, Windsurf and Zed. Gauges show the 5-hour and weekly usage limits with a projection at the current pace; a history window and a WidgetKit widget break down the cost per week and per project, read incrementally from the local conversation logs. Nothing leaves the Mac: state files are readable by the user only. About 7.4K lines of Swift, 214 tests, signed releases on GitHub.',
+      fr: 'Un petit hook Swift, ajouté aux réglages de Claude Code avec une sauvegarde datée (aucune modification si le JSON est invalide), écrit l’état de chaque session ; l’app SwiftUI le lit et l’affiche dans la barre de menus, avec une forme différente par état pour rester lisible sans les couleurs. « Ouvrir » pilote Terminal et iTerm2 par AppleScript jusqu’à l’onglet exact, et ramène la bonne fenêtre dans VS Code, Cursor, Windsurf et Zed. Des jauges montrent les limites d’usage sur 5 heures et sur la semaine, avec une projection au rythme actuel ; une fenêtre d’historique et un widget WidgetKit détaillent le coût par semaine et par projet, lu au fil de l’eau depuis les conversations locales. Rien ne sort du Mac : les fichiers d’état ne sont lisibles que par l’utilisateur. Environ 7 400 lignes de Swift, 214 tests, versions signées publiées sur GitHub.',
+    },
+    link: 'https://github.com/samitfifha/ambre',
+    tags: ['Swift', 'SwiftUI', 'WidgetKit', 'AppleScript', 'macOS', 'Claude Code', 'Open source'],
+    metrics: [
+      { n: '3', em: '', l: { en: 'AI CLIs supported', fr: 'CLI d’IA supportées' } },
+      { n: '6', em: '', l: { en: 'Terminals & editors', fr: 'Terminaux et éditeurs' } },
+      { n: '214', em: '', l: { en: 'Automated tests', fr: 'Tests automatisés' } },
+    ],
+    screenshots: [
+      { src: '/screenshots/ambre_states.webp', alt: 'Ambre panel listing Claude Code sessions: waiting, error, working and done, above the usage limit gauges' },
+      { src: '/screenshots/ambre_resume.webp', alt: 'Closed sessions with a Resume button next to a running one' },
+      { src: '/screenshots/ambre_widget.webp', alt: 'Desktop widget with weekly and 5-hour limits and the top projects' },
+      { src: '/screenshots/ambre_limits.webp', alt: '5-hour and weekly usage gauges with a projection at the current pace' },
     ],
   },
   {

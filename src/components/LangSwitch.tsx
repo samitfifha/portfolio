@@ -12,7 +12,7 @@ export function LangSwitch() {
           className={clsx({ active: l === lang })}
           onClick={() => setLang(l)}
           aria-pressed={l === lang}
-          aria-label={l === 'en' ? 'English' : 'Français'}
+          title={l === 'en' ? 'English' : 'Français'}
         >
           {l.toUpperCase()}
         </button>

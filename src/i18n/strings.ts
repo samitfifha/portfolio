@@ -97,6 +97,7 @@ export const T = {
     headlineAccent: { en: 'thread.', fr: 'commun.' },
     impact: { en: 'Impact', fr: 'Impact' },
     preview: { en: 'PREVIEW', fr: 'APERÇU' },
+    source: { en: 'Source code on GitHub', fr: 'Code source sur GitHub' },
   },
   about: {
     sectionLabel: { en: 'Section 02', fr: 'Section 02' },
