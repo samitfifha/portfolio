@@ -27,18 +27,15 @@
   padding-bottom: .06em;
   margin-bottom: -.06em;
 }
+/* Pure CSS, so it starts with the prerendered paint instead of replaying after hydration (LCP). */
 .v1 .display .reveal {
   display: block;
-  transform: translateY(0);
   white-space: nowrap;
+  animation: reveal 1s cubic-bezier(.2,.8,.2,1) both;
 }
-.v1-stage.is-animating .display .reveal {
-  transform: translateY(101%);
-  animation: reveal 1s cubic-bezier(.2,.8,.2,1) forwards;
-}
-.v1-stage.is-animating .display .r1 { animation-delay: .05s; }
-.v1-stage.is-animating .display .r2 { animation-delay: .18s; }
-.v1-stage.is-animating .display .r3 { animation-delay: .31s; }
+.v1 .display .r1 { animation-delay: .05s; }
+.v1 .display .r2 { animation-delay: .18s; }
+.v1 .display .r3 { animation-delay: .31s; }
 .v1 .display .accent { color: var(--accent); font-style: italic; }
 
 @keyframes reveal { from { transform: translateY(101%); } to { transform: translateY(0); } }
@@ -49,9 +46,9 @@
   flex-direction: column;
   gap: 28px;
   padding-bottom: 18px;
-  opacity: 0;
+  /* slide only: an opacity fade keeps the bio out of LCP until it ends (~1s on mobile) */
   transform: translateY(12px);
-  animation: fadeUp .9s cubic-bezier(.2,.8,.2,1) .6s forwards;
+  animation: fadeUp .9s cubic-bezier(.2,.8,.2,1) .3s forwards;
 }
 .v1 .avail {
   display: inline-flex;
@@ -93,7 +90,7 @@
 .v1 .btn:hover { border-color: var(--fg); }
 .v1 .btn svg { width: 12px; height: 12px; }
 
-@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeUp { to { transform: translateY(0); } }
 
 /* V2 */
 .v2 { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: stretch; }

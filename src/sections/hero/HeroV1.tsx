@@ -1,16 +1,10 @@
-import { useEffect, useState } from 'react';
 import { useLang } from '../../hooks/useLang';
 import { T } from '../../i18n/strings';
 
 export function HeroV1() {
-  const [anim, setAnim] = useState(false);
   const { lang } = useLang();
-  useEffect(() => {
-    const t = requestAnimationFrame(() => setAnim(true));
-    return () => cancelAnimationFrame(t);
-  }, []);
   return (
-    <section className={`stage v1-stage ${anim ? 'is-animating' : ''}`}>
+    <section className="stage v1-stage">
       <div className="v1">
         <h1 className="display">
           <span className="crop"><span className="reveal r1">{T.hero.v1Top[lang]}</span></span>
