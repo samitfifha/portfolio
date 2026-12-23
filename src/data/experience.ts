@@ -21,8 +21,8 @@ export const experience: Experience[] = [
       fr: 'Ingénieur Fullstack & Référent Technique — Retail (530+ magasins)',
     },
     summary: {
-      en: 'Tech lead on 7 production systems across a 530-store, 6-brand retail group. Owning stack choices, architectures from scratch, technical specs, and stakeholder workshops with IT, Finance, and Operations.',
-      fr: 'Référent technique sur 7 systèmes en production dans un groupe de 530 magasins et 6 enseignes. Choix des stacks, architectures from scratch, spécifications techniques, et ateliers avec DSI, Finance et Opérations.',
+      en: 'Tech lead on 7 systems (4 in production) across a 530-store, 6-brand retail group. Owning stack choices, architectures from scratch, technical specs, and stakeholder workshops with IT, Finance, and Operations.',
+      fr: 'Référent technique sur 7 systèmes (dont 4 en production) dans un groupe de 530 magasins et 6 enseignes. Choix des stacks, architectures from scratch, spécifications techniques, et ateliers avec DSI, Finance et Opérations.',
     },
     bullets: [
       {
@@ -35,19 +35,19 @@ export const experience: Experience[] = [
       },
       {
         lead: { en: 'Shipped', fr: 'Livré' },
-        rest: { en: 'Aziza Smartbon (MERN + TypeScript, ~73K LOC) — secure voucher platform digitizing 4 food-assistance programs with 129 REST endpoints, multi-level approval workflow and automated PDF/XML/barcode generation.', fr: 'Aziza Smartbon (MERN + TypeScript, ~73K LOC) — plateforme sécurisée de bons digitalisant 4 programmes d’aide alimentaire avec 129 endpoints REST, workflow d’approbation multi-niveaux et génération auto de PDF/XML/codes-barres.' },
+        rest: { en: 'Aziza Smartbon (NestJS 11 + Fastify + PostgreSQL 16 + Prisma + BullMQ + React) — B2B voucher-sales platform, rewritten from Express + MongoDB as a v2 live since October 2026: 150+ REST endpoints, multi-level approval workflow, automated PDF/XML/barcode generation and 80K voucher codes migrated.', fr: 'Aziza Smartbon (NestJS 11 + Fastify + PostgreSQL 16 + Prisma + BullMQ + React) — plateforme de vente B2B de bons, réécrite depuis Express + MongoDB en v2, en production depuis octobre 2026 : 150+ endpoints REST, workflow d’approbation multi-niveaux, génération auto de PDF/XML/codes-barres et 80K codes migrés.' },
       },
       {
         lead: { en: 'Built', fr: 'Construit' },
-        rest: { en: 'Aziza Smartflow (NestJS 10 + FastAPI + PostgreSQL 16 + BullMQ + React) — modular internal automation hub turning long back-office processes into automated flows (RTL Arabic PDFs, STEG/SONEDE invoice downloads, multi-store doc checks).', fr: 'Aziza Smartflow (NestJS 10 + FastAPI + PostgreSQL 16 + BullMQ + React) — hub interne d’automatisation modulaire qui transforme les processus back-office longs en flux automatisés (PDF arabe RTL, téléchargement factures STEG/SONEDE, contrôle docs multi-magasins).' },
+        rest: { en: 'Aziza Smartflow (NestJS 11 + FastAPI + PostgreSQL 16 + BullMQ + React) — modular internal automation hub turning long back-office processes into automated flows (RTL Arabic PDFs, STEG/SONEDE invoice downloads, multi-store doc checks).', fr: 'Aziza Smartflow (NestJS 11 + FastAPI + PostgreSQL 16 + BullMQ + React) — hub interne d’automatisation modulaire qui transforme les processus back-office longs en flux automatisés (PDF arabe RTL, téléchargement factures STEG/SONEDE, contrôle docs multi-magasins).' },
       },
       {
         lead: { en: 'Building', fr: 'En cours' },
-        rest: { en: 'Aziza Digital Workplace (NestJS 10 + React 18 + Prisma 7 + PostgreSQL 16 + Redis + MinIO) — in development: bilingual FR/AR (native RTL) HR PWA for ~1,500 employees across 530 stores, with matricule + OTP SMS auth, no-code workflow engine, DOCX→PDF generation and on-premise hosting.', fr: 'Aziza Digital Workplace (NestJS 10 + React 18 + Prisma 7 + PostgreSQL 16 + Redis + MinIO) — en cours de développement : PWA RH bilingue FR/AR (RTL natif) pour ~1 500 collaborateurs sur 530 magasins, avec auth matricule + OTP SMS, moteur de workflows no-code, génération DOCX→PDF et hébergement on-premise.' },
+        rest: { en: 'Aziza Digital Workplace (NestJS 10 + React 18 + Prisma 7 + PostgreSQL 16 + Redis + MinIO) — in development: bilingual FR/AR (native RTL) HR PWA for 4K+ employees across 530 stores, with matricule + OTP SMS auth, no-code workflow engine, DOCX→PDF generation and on-premise hosting.', fr: 'Aziza Digital Workplace (NestJS 10 + React 18 + Prisma 7 + PostgreSQL 16 + Redis + MinIO) — en cours de développement : PWA RH bilingue FR/AR (RTL natif) pour 4K+ collaborateurs sur 530 magasins, avec auth matricule + OTP SMS, moteur de workflows no-code, génération DOCX→PDF et hébergement on-premise.' },
       },
       {
         lead: { en: 'Set up', fr: 'Mis en place' },
-        rest: { en: 'the test strategy (150+ tests, 80%+ coverage), CI/CD pipelines, production monitoring (Grafana, Firebase), and onboarding for 2 interns/year.', fr: 'la stratégie de tests (150+ tests, 80%+), pipelines CI/CD, monitoring production (Grafana, Firebase), et l’onboarding de 2 stagiaires/an.' },
+        rest: { en: 'the test strategy (3.7K+ automated tests, 80%+ coverage), CI/CD pipelines, production monitoring (Grafana, Firebase), and onboarding for 2 interns/year.', fr: 'la stratégie de tests (3,7K+ tests automatisés, 80%+), pipelines CI/CD, monitoring production (Grafana, Firebase), et l’onboarding de 2 stagiaires/an.' },
       },
     ],
     stack: ['Spring Boot', 'NestJS', 'React', 'Angular', 'Flutter', 'PostgreSQL', 'MongoDB', 'Docker', 'Codemagic', 'Firebase'],
