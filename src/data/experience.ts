@@ -21,8 +21,8 @@ export const experience: Experience[] = [
       fr: 'Ingénieur Fullstack & Référent Technique — Retail (530+ magasins)',
     },
     summary: {
-      en: 'Tech lead on 7 systems (4 in production) across a 530-store, 6-brand retail group. Owning stack choices, architectures from scratch, technical specs, and stakeholder workshops with IT, Finance, and Operations.',
-      fr: 'Référent technique sur 7 systèmes (dont 4 en production) dans un groupe de 530 magasins et 6 enseignes. Choix des stacks, architectures from scratch, spécifications techniques, et ateliers avec DSI, Finance et Opérations.',
+      en: 'Tech lead on 7 production systems across a 530-store, 6-brand retail group. Owning stack choices, architectures from scratch, technical specs, and stakeholder workshops with IT, Finance, and Operations.',
+      fr: 'Référent technique sur 7 systèmes en production dans un groupe de 530 magasins et 6 enseignes. Choix des stacks, architectures from scratch, spécifications techniques, et ateliers avec DSI, Finance et Opérations.',
     },
     bullets: [
       {

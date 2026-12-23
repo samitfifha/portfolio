@@ -1,5 +1,6 @@
 import { useLang } from '../../hooks/useLang';
 import { T } from '../../i18n/strings';
+import { cvHref } from '../../data/cv';
 
 export function HeroV1() {
   const { lang } = useLang();
@@ -24,6 +25,7 @@ export function HeroV1() {
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
             </a>
             <a className="btn" href="#contact">{T.hero.getInTouch[lang]}</a>
+            <a className="btn" href={cvHref(lang)} download>{T.hero.cv[lang]}</a>
           </div>
         </aside>
       </div>

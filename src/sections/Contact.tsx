@@ -1,5 +1,6 @@
 import { useLang } from '../hooks/useLang';
 import { T } from '../i18n/strings';
+import { cvHref } from '../data/cv';
 
 export function Contact() {
   const { lang } = useLang();
@@ -24,8 +25,12 @@ export function Contact() {
             <span>{T.contact.code[lang]}</span>
             <b>github.com/samitfifha</b>
           </a>
-          <a href="https://www.linkedin.com/in/samitfifha" target="_blank" rel="noreferrer">
+          <a href={cvHref(lang)} download>
             <span>{T.contact.resume[lang]}</span>
+            <b>{T.contact.resumeFile[lang]} ↓</b>
+          </a>
+          <a href="https://www.linkedin.com/in/samitfifha" target="_blank" rel="noreferrer">
+            <span>{T.contact.linkedin[lang]}</span>
             <b>linkedin.com/in/samitfifha</b>
           </a>
           <a href="tel:+21653572801">

@@ -23,6 +23,7 @@ export const T = {
     available: { en: 'Available now', fr: 'Disponible immédiatement' },
     seeWork: { en: 'See work', fr: 'Voir les travaux' },
     getInTouch: { en: 'Get in touch', fr: 'Me contacter' },
+    cv: { en: 'Download CV', fr: 'Télécharger le CV' },
     bookCall: { en: 'Book a call →', fr: 'Réserver un appel →' },
     role: { en: 'Engineer / Builder / Operator', fr: 'Ingénieur / Bâtisseur / Opérateur' },
     discipline: { en: 'Fullstack · Platform · Mobile', fr: 'Fullstack · Plateforme · Mobile' },
@@ -31,8 +32,8 @@ export const T = {
     v1Mid: { en: 'engineer', fr: 'ingénieur' },
     v1Bot: { en: 'shipping work.', fr: 'qui livre.' },
     v1Bio: {
-      en: 'I design and build full-stack products — backend, web, and mobile — with a strong bias for shipped, measurable outcomes. Currently tech lead on 7 systems at Aziza, Groupe Slama (4 in production).',
-      fr: 'Je conçois et développe des produits full-stack — backend, web et mobile — avec un fort biais pour les livrables mesurables. Référent technique de 7 systèmes chez Aziza, Groupe Slama (dont 4 en production).',
+      en: 'I design and build full-stack products — backend, web, and mobile — with a strong bias for shipped, measurable outcomes. Currently tech lead on 7 production systems at Aziza, Groupe Slama.',
+      fr: 'Je conçois et développe des produits full-stack — backend, web et mobile — avec un fort biais pour les livrables mesurables. Référent technique de 7 systèmes en production chez Aziza, Groupe Slama.',
     },
     v2Bio: {
       en: '3+ years building full-stack products end-to-end — Spring Boot, NestJS, React, Flutter — shipped across 530 stores and 4,000+ users. I care about shipping cadence and correctness in equal measure.',
@@ -112,7 +113,7 @@ export const T = {
     languages: { en: 'Languages', fr: 'Langues' },
     languagesValue: { en: 'French · English · Arabic · Russian', fr: 'Français · Anglais · Arabe · Russe' },
     workingOn: { en: 'Working on', fr: 'En cours' },
-    workingOnValue: { en: 'Aziza · 7 systems · 2024—now', fr: 'Aziza · 7 systèmes · 2024—auj.' },
+    workingOnValue: { en: 'Aziza · 7 prod systems · 2024—now', fr: 'Aziza · 7 systèmes prod · 2024—auj.' },
     body1: {
       en: "I've been building full-stack products end-to-end for 3+ years — backend, web, and mobile. Most of that time has been as the sole engineer responsible from spec to production, or tech lead defining stack choices and architectures from scratch.",
       fr: "Je conçois et livre des produits full-stack de bout en bout depuis 3+ ans — backend, web et mobile. La majeure partie de ce parcours s’est faite en tant que seul ingénieur, de la spec à la prod, ou en référent technique définissant stacks et architectures from scratch.",
@@ -122,8 +123,8 @@ export const T = {
       fr: 'Je me soucie de ce qu’un bon product manager regarde : la cadence de livraison, la clarté des notes de version, et de savoir si le dashboard livré au sprint dernier est réellement utilisé. Le code en dessous, c’est le prix d’entrée.',
     },
     body3: {
-      en: 'Currently tech lead at Aziza (Groupe Slama) — owning 7 systems (4 in production) across 530+ stores, from a Spring Boot/Flutter payments platform to a NestJS/React loyalty hub built on top of Cegid.',
-      fr: 'Actuellement référent technique chez Aziza (Groupe Slama) — sur 7 systèmes (dont 4 en production) pour 530+ magasins, d’une plateforme de paiement Spring Boot/Flutter à un hub de fidélité NestJS/React adossé à Cegid.',
+      en: 'Currently tech lead at Aziza (Groupe Slama) — owning 7 production systems across 530+ stores, from a Spring Boot/Flutter payments platform to a NestJS/React loyalty hub built on top of Cegid.',
+      fr: 'Actuellement référent technique chez Aziza (Groupe Slama) — sur 7 systèmes en production pour 530+ magasins, d’une plateforme de paiement Spring Boot/Flutter à un hub de fidélité NestJS/React adossé à Cegid.',
     },
     role: { en: 'Role', fr: 'Rôle' },
     roleValue: { en: 'Tech Lead', fr: 'Référent Tech' },
@@ -191,6 +192,8 @@ export const T = {
     email: { en: 'Email', fr: 'Email' },
     code: { en: 'Code', fr: 'Code' },
     resume: { en: 'Resume', fr: 'CV' },
+    resumeFile: { en: 'PDF · English', fr: 'PDF · Français' },
+    linkedin: { en: 'LinkedIn', fr: 'LinkedIn' },
     phone: { en: 'Phone', fr: 'Téléphone' },
   },
   welcome: {

@@ -72,7 +72,7 @@
   max-width: 34ch;
 }
 .v1 .bio .em { color: var(--muted); }
-.v1 .ctaRow { display: flex; gap: 8px; }
+.v1 .ctaRow { display: flex; flex-wrap: wrap; gap: 8px; }
 .v1 .btn {
   font: 500 12px/1 var(--mono);
   letter-spacing: .1em;
