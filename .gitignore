@@ -1,6 +1,7 @@
 node_modules
 dist
 dist-ssr
+.ssr-tmp
 .vite
 *.local
 .DS_Store
@@ -12,3 +13,4 @@ yarn-error.log*
 
 # TypeScript build cache
 *.tsbuildinfo
+.playwright-mcp
